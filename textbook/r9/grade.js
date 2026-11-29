@@ -70,7 +70,7 @@
       aside += '<div class="tb-sum"><dl>' +
            "<dt>教科書 小計</dt><dd id='sub-tb'>" + yen(p.textbook) + "</dd>" +
            "<dt>副教材 小計</dt><dd id='sub-sb'>" + yen(p.material) + "</dd>" +
-           (p.fee ? "<dt>梱包・決済手数料・送料</dt><dd id='sub-ship'>" + yen(p.fee) + "</dd>" : "") + "</dl>" +
+           (p.fee ? "<dt>梱包・<wbr>決済手数料・<wbr>送料</dt><dd id='sub-ship'>" + yen(p.fee) + "</dd>" : "") + "</dl>" +
            '<div class="tb-total"><span class="font-bold">合計金額</span><b id="total" data-total="' + p.total + '">' + yen(p.total) + "</b></div>" +
            '<div class="tb-deadline"><span>お支払い期間（払込票）</span><b>' + deadlineHtml(period(PAGE.start, p.due)) + '</b></div>' +
            '<p class="mt-3 text-sm text-slate-500">合計金額は払込票の金額と同じです。金額はすべて税込です（教科書は非課税）。</p>' +
