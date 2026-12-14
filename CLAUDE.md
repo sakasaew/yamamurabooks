@@ -3,6 +3,9 @@
 ## ホスティング・デプロイ
 - **Cloudflare Pages**（GitHubリポジトリ `sakasaew/yamamurabooks` と自動連携）
 - `git push origin main` → Cloudflare Pagesが自動デプロイ
+- Cloudflare Pages の設定: ビルドコマンド `npm run build`、出力ディレクトリ `dist`
+  - `scripts/build-dist.mjs` が、公開するファイルだけを `dist/` にコピーする。`CLAUDE.md`・`README.md`・`.claude/`・`package.json`・Tailwind の設定と入力ファイルなどは配信しない
+  - 配信したくないファイルを足したときは、このスクリプトの `EXCLUDE` に追加する（ドットで始まる名前と `.md` は自動で除外される）
 - GitHub Pagesも設定されているが、本番はCloudflare Pages
 - `netlify.toml` はCloudflare Pagesでは**無効**（Netlify専用ファイルなので触れないこと）
 
