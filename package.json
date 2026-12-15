@@ -5,6 +5,7 @@
     "tailwindcss": "3.4.17"
   },
   "scripts": {
+    "build": "node scripts/build-dist.mjs",
     "build:css": "tailwindcss -i ./assets/tailwind-input.css -o ./assets/tailwind.css --minify",
     "watch:css": "tailwindcss -i ./assets/tailwind-input.css -o ./assets/tailwind.css --watch"
   }

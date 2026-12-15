@@ -21,3 +21,6 @@ CLAUDE-SECURITY-*/
 
 # Claude Code worktree（過去の作業コピー。削除ではなくignore対象とする）
 .claude/worktrees/
+
+# Cloudflare Pages の配信用（npm run build で生成）
+dist/
