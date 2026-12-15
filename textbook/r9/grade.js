@@ -85,6 +85,10 @@
     const per = period(PAGE.start, patterns[0].due);
     document.getElementById("pay").innerHTML = PAGE.payLines.map(t =>
       "<li>" + esc(t).replace("{period}", per).replace(/お問い合わせ(ページ)?/, m => LINK + m + "</a>") + "</li>").join("");
+    // ページごとの注記（PAGE.notes がある学年だけ。お支払い・お届けについての下に出す）
+    for (const t of (PAGE.notes || []).slice().reverse()) {
+      document.getElementById("pay").insertAdjacentHTML("afterend", '<p class="mt-3 text-sm leading-relaxed text-slate-500">' + esc(t) + "</p>");
+    }
 
     if (patterns.length === 1) {
       document.getElementById("selbox").hidden = true;
