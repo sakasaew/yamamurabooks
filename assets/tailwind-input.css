@@ -255,7 +255,7 @@ details > div {
 /* 表は囲まず、行の間に線を引くだけにする */
 .resp-table-wrap.resp-table-wrap { overflow: visible; border-radius: 0; box-shadow: none; }
 .resp-table, .resp-table tbody { display: block; }
-.resp-table tbody tr { display: flex; border-bottom: 1px solid #e2e8f0 !important; }
+.resp-table tbody tr { display: flex; border-top-width: 0 !important; border-bottom: 1px solid #e2e8f0 !important; }
 .resp-table tbody tr:first-child { border-top: 1px solid #e2e8f0 !important; }
 .resp-table tbody tr > th { flex: none; width: 12rem; background: transparent; padding-left: 0; padding-right: 1rem; }
 .resp-table tbody tr > td { flex: 1; min-width: 0; padding-left: 0; padding-right: 0; }
