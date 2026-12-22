@@ -292,5 +292,5 @@ body.menu-open::before {
 .tb-bar-period span { white-space: nowrap; }
 @media (min-width: 1024px) { .tb-bar { display: none; } }
 
-/* 学年別の教科書ページ：数字と英字を読み分けやすい Atkinson Hyperlegible にする（日本語は Noto Sans JP のまま） */
-.tb-font, .tb-bar { font-family: "Atkinson Hyperlegible Next", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif; }
+/* 学年別の教科書ページ：数字と英字を読みやすい Lexend にする（日本語は Noto Sans JP のまま） */
+.tb-font, .tb-bar { font-family: "Lexend", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif; }
