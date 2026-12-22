@@ -17,7 +17,7 @@ https://www.yamamurabook.shop/
 - Tailwind CLI（v3.4.17）: `npm install && npm run build:css`（`package-lock.json` で版を固定。クラウドのセッションでもこちらを使う）
   - Windows のスタンドアロン版 `./tailwindcss.exe -i ./assets/tailwind-input.css -o ./assets/tailwind.css --minify` でも同じ結果になる
 - カスタムスタイルは `assets/tailwind-input.css` に記載（`tailwind.css` は自動生成なので直接編集しない）
-- Google Fonts: Noto Sans JP（同期読み込み・display=swap）
+- Google Fonts: Lexend（数字・英字）と Noto Sans JP（日本語）（同期読み込み・display=swap）。指定は `tailwind.config.js` の `font-playwrite`
 
 ## ページ一覧
 | ファイル | URL |
