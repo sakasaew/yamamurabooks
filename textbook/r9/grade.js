@@ -40,17 +40,15 @@
   }
 
   // スマホ・タブレット：画面の下に合計金額とお支払い期間を固定表示する（PC 幅は右側の合計欄が追従するので出さない）。
-  // ページ内の合計欄（.tb-sum）まで来たら消し、上に戻るとまた出す。
+  // ページ内の合計金額とお支払い期間の枠（.tb-deadline）が画面に全部入る位置で消し、上に戻るとまた出す。
   const bar = document.createElement("div");
   bar.className = "tb-bar";
   bar.hidden = true;
   bar.setAttribute("aria-hidden", "true");   // 同じ内容がページ内の合計欄にあるので、読み上げない
   document.body.appendChild(bar);
   function updateBar() {
-    const sum = out.querySelector(".tb-sum");
-    if (!sum) { bar.hidden = true; return; }
-    bar.hidden = false;
-    bar.hidden = sum.getBoundingClientRect().top <= window.innerHeight - bar.offsetHeight;
+    const end = out.querySelector(".tb-deadline");
+    bar.hidden = !end || end.getBoundingClientRect().bottom <= window.innerHeight;
   }
   window.addEventListener("scroll", updateBar, { passive: true });
   window.addEventListener("resize", updateBar);
