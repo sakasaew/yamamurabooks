@@ -253,18 +253,17 @@ details > div {
   .top-flow li:last-child span { padding-top: 4px; line-height: 1.6; }
 }
 
-/* 表は「よくあるご質問」と同じく、1行ずつ角丸の枠で囲む */
+/* 表は囲まず、行の間に線を引くだけにする */
 .resp-table-wrap.resp-table-wrap { overflow: visible; border-radius: 0; box-shadow: none; }
 .resp-table, .resp-table tbody { display: block; }
-.resp-table tbody tr { display: flex; overflow: hidden; border: 1px solid #e2e8f0 !important; border-radius: 1rem; background: #fff; }
-.resp-table tbody tr + tr { margin-top: 0.5rem; }
-.resp-table tbody tr > th { flex: none; width: 12rem; background: transparent; color: #2d5246; }
-.resp-table tbody tr > td { flex: 1; min-width: 0; }
+.resp-table tbody tr { display: flex; border-bottom: 1px solid #e2e8f0 !important; }
+.resp-table tbody tr:first-child { border-top: 1px solid #e2e8f0 !important; }
+.resp-table tbody tr > th { flex: none; width: 12rem; background: transparent; padding-left: 0; padding-right: 1rem; }
+.resp-table tbody tr > td { flex: 1; min-width: 0; padding-left: 0; padding-right: 0; }
 @media (min-width: 1024px) {
   .resp-table tbody tr > th { width: 16rem; }
 }
 @media (max-width: 639px) {
   .resp-table tbody tr { display: block; }
-  .resp-table tbody tr > th { width: 100%; letter-spacing: -0.025em; word-break: keep-all; overflow-wrap: anywhere; }
-  .resp-table tbody tr > th, .resp-table tbody tr > td { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .resp-table tbody tr > th { width: 100%; padding-right: 0; word-break: keep-all; overflow-wrap: anywhere; }
 }
