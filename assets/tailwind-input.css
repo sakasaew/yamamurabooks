@@ -291,3 +291,6 @@ body.menu-open::before {
 .tb-bar-period { @apply font-bold; font-size: min(0.8rem, 3.6vw); color: #B42318; font-variant-numeric: tabular-nums; }
 .tb-bar-period span { white-space: nowrap; }
 @media (min-width: 1024px) { .tb-bar { display: none; } }
+
+/* 学年別の教科書ページ：数字と英字を読み分けやすい Atkinson Hyperlegible にする（日本語は Noto Sans JP のまま） */
+.tb-font, .tb-bar { font-family: "Atkinson Hyperlegible Next", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif; }
