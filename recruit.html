@@ -92,14 +92,14 @@
         </div>
         <div id="mobileMenu" class="lg:hidden hidden pb-4">
           <div class="grid gap-1 rounded-2xl border border-slate-100 bg-white p-3 text-base text-slate-800 shadow-md">
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./index.html">トップページ</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./news.html">お知らせ</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./access.html">利用案内</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./textbook.html">教科書のご案内</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./company.html">会社概要</a>
-            <a class="rounded-xl px-4 py-3 font-bold text-brand bg-soft flex items-center justify-between" href="./recruit.html" aria-current="page">採用情報 <span class="h-2 w-2 rounded-full bg-brand flex-shrink-0"></span></a>
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./faq.html">よくあるご質問</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-soft font-medium" href="./contact.html">お問い合わせ</a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./index.html">トップページ</a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./news.html">お知らせ</a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./access.html">利用案内</a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./textbook.html">教科書のご案内</a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./company.html">会社概要</a>
+            <a class="rounded px-4 py-3 font-bold text-brand bg-soft flex items-center justify-between" href="./recruit.html" aria-current="page">採用情報 <span class="h-2 w-2 rounded-full bg-brand flex-shrink-0"></span></a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./faq.html">よくあるご質問</a>
+            <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./contact.html">お問い合わせ</a>
           </div>
         </div>
       </div>
@@ -186,21 +186,15 @@
               </tbody>
             </table>
           </div>
-
-          <div class="mt-10 rounded-2xl bg-white border-2 border-[#D1E4DD] p-6">
-            <p class="text-base font-semibold text-slate-700 mb-4">お気軽にご連絡ください</p>
-            <div class="flex justify-center sm:justify-start">
-              <div class="inline-flex flex-wrap items-center justify-center gap-2">
-                <a href="https://lin.ee/iEk7qoo" target="_blank" rel="noreferrer">
-                  <img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" class="h-12 w-auto" width="185" height="48" />
-                </a>
-                <a href="./contact.html" class="flex items-center justify-center h-12 px-3 rounded bg-brand text-base font-bold text-white hover:opacity-90 text-center leading-tight">
-                  お問い合わせは<br class="sm:hidden" />こちらから
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
+
+          <section class="top-card top-contact mt-4 md:mt-6">
+            <h2 class="top-heading">お気軽に<wbr />ご連絡ください</h2>
+            <div>
+              <a href="https://lin.ee/iEk7qoo" target="_blank" rel="noreferrer"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" class="h-12 w-auto" width="185" height="48" /></a>
+              <a class="top-button" href="./contact.html">お問い合わせは<br class="sm:hidden" />こちらから</a>
+            </div>
+          </section>
       </div>
     </main>
 
@@ -208,7 +202,7 @@
       <div class="mx-auto max-w-6xl px-4 py-10">
         <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div class="flex flex-col gap-4">
-            <nav class="flex flex-wrap gap-x-5 gap-y-3 text-base text-slate-700">
+            <nav class="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-3 text-base text-slate-700">
               <a class="hover:text-brand" href="./index.html">トップページ</a>
               <a class="hover:text-brand" href="./news.html">お知らせ</a>
               <a class="hover:text-brand" href="./access.html">利用案内</a>
@@ -221,7 +215,7 @@
               <a class="hover:text-brand" href="./privacypolicy.html">プライバシーポリシー</a>
               <a class="hover:text-brand" href="./tokushoho.html">特定商取引法に基づく表記</a>
             </nav>
-            <div class="text-sm text-slate-500">© <span id="year"></span> 株式会社山村書店</div>
+            <div class="text-center text-sm text-slate-500 md:text-left">© <span id="year"></span> 株式会社山村書店</div>
           </div>
           <a href="./index.html" class="shrink-0 self-center order-first md:order-none md:self-auto">
             <img src="./assets/symbol2.svg" alt="山村書店" class="h-20 w-auto" width="65" height="80" />

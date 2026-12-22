@@ -167,3 +167,114 @@ body.menu-open::before {
     transition: none !important;
   }
 }
+
+/* ============================================
+   トップページ
+   「山村書店 Design System」の値と部品に合わせる
+   見出し text-2xl / 本文 text-base / 注釈 text-sm（スマホでも縮めない）
+   ============================================ */
+.top-heading { @apply text-2xl font-bold tracking-tight text-slate-900; word-break: keep-all; overflow-wrap: anywhere; }
+.top-note { @apply text-sm text-slate-500; }
+
+.top-grid { display: grid; gap: 16px; padding-top: 24px; padding-bottom: 20px; }
+.top-photo { height: 220px; overflow: hidden; border-radius: 1rem; }
+.top-photo img { width: 100%; position: relative; top: -15%; height: 130%; object-fit: cover; object-position: 50% 22%; filter: saturate(0.55); }
+
+.top-intro { @apply text-sm text-slate-500; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 24px; }
+.top-news-head a { @apply font-medium text-brand hover:opacity-80; }
+.top-intro a { @apply rounded border border-brand px-3 py-1.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white; flex: none; margin-left: auto; }
+.top-news-head { @apply border-b border-slate-200 pb-3 text-sm; display: flex; align-items: center; justify-content: space-between; }
+.top-news li { @apply border-b border-slate-100; }
+.top-news a { display: flex; flex-direction: column; padding: 12px 0; }
+.top-news a:hover span { @apply text-brand; }
+.top-news time { @apply text-sm text-slate-500; flex: none; }
+.top-news span { @apply text-base; }
+
+.top-stack { display: flex; flex-direction: column; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+.top-card { @apply rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-100; }
+.top-button { @apply inline-flex items-center justify-center gap-2 rounded bg-brand px-6 py-4 text-center text-base font-bold leading-tight text-white hover:opacity-90; }
+.top-badge { @apply rounded bg-sage px-3 py-1 text-sm font-bold text-brand; display: table; margin-top: 8px; white-space: nowrap; letter-spacing: normal; }
+
+.top-club { display: grid; gap: 24px; align-items: start; }
+.top-flow { @apply rounded bg-soft p-6; }
+.top-flow li { @apply text-base font-semibold text-slate-900; position: relative; display: flex; align-items: flex-start; gap: 16px; }
+.top-flow li + li { margin-top: 24px; }
+.top-flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.5rem; bottom: -24px; border-left: 2px solid #d1e4dd; }
+.top-flow b { @apply flex h-10 w-10 items-center justify-center rounded-full bg-sage text-lg font-bold text-brand; flex: none; }
+.top-flow span { padding-top: 0.25rem; }
+
+.top-pair { display: grid; gap: 1rem; }
+.top-links { display: grid; gap: 0.75rem; align-content: stretch; }
+.top-links a { @apply flex items-center justify-between gap-3 rounded-2xl border-2 border-transparent bg-white px-5 py-4 text-2xl font-bold tracking-tight text-slate-900 shadow-sm ring-1 ring-slate-100 hover:border-brand hover:text-brand; word-break: keep-all; overflow-wrap: anywhere; }
+.top-links svg { @apply h-5 w-5; flex: none; }
+
+.top-contact { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.top-contact > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.top-contact > div > a:first-child { display: block; height: 48px; }
+.top-contact img { height: 48px; width: auto; }
+.top-contact > div > a:first-child:hover { opacity: 0.9; }
+.top-contact .top-button { @apply px-4 py-0; height: 48px; }
+@media (max-width: 639px) {
+  .top-card.top-contact { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .top-contact > div { display: grid; grid-template-columns: repeat(2, minmax(0, 150px)); justify-content: center; align-items: stretch; gap: 6px; width: 100%; }
+  .top-contact > div > a:first-child { height: auto; }
+  .top-contact img { width: 100%; height: auto; }
+  .top-contact .top-heading { @apply text-xl; }
+  .top-contact .top-button { @apply text-sm; height: auto; min-height: 0; padding: 0; line-height: 1.15; }
+}
+
+@media (min-width: 640px) {
+  .top-photo { height: 440px; }
+  .top-news a { flex-direction: row; align-items: baseline; gap: 1rem; }
+  .top-club h2 { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+  .top-badge { display: inline-block; margin: 0; }
+}
+@media (min-width: 768px) {
+  .top-stack { gap: 1.5rem; padding-top: 3rem; padding-bottom: 3rem; }
+  .top-card { padding: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .top-grid { grid-template-columns: 400px minmax(0, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 32px; }
+  .top-photo { height: 480px; }
+  .top-photo img { top: -8%; height: 116%; object-position: 50% 30%; }
+  .top-club { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
+  .top-pair { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .top-contact { flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; }
+}
+@media (min-width: 1280px) {
+  .top-grid { grid-template-columns: 480px minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 1023px) {
+  .top-photo img { transform: none !important; }
+}
+@media (max-width: 767px) {
+  .top-club .top-button { display: flex; }
+}
+@media (max-width: 639px) {
+  .top-intro { gap: 8px; }
+  .top-intro p { @apply text-xs tracking-tight; white-space: nowrap; }
+}
+@media (max-width: 639px) {
+  .top-flow { padding: 16px 14px; }
+  .top-flow li { gap: 10px; }
+  .top-flow li + li { margin-top: 14px; }
+  .top-flow li:not(:last-child)::after { left: 15px; top: 32px; bottom: -14px; }
+  .top-flow b { @apply h-8 w-8 text-base; }
+  .top-flow span { padding-top: 0; line-height: 32px; }
+  .top-flow li:last-child span { padding-top: 4px; line-height: 1.6; }
+}
+
+/* 表は囲まず、行の間に線を引くだけにする */
+.resp-table-wrap.resp-table-wrap { overflow: visible; border-radius: 0; box-shadow: none; }
+.resp-table, .resp-table tbody { display: block; }
+.resp-table tbody tr { display: flex; border-top-width: 0 !important; border-bottom: 1px solid #e2e8f0 !important; }
+.resp-table tbody tr:first-child { border-top: 1px solid #e2e8f0 !important; }
+.resp-table tbody tr > th { flex: none; width: 12rem; background: transparent; padding-left: 0; padding-right: 1rem; }
+.resp-table tbody tr > td { flex: 1; min-width: 0; padding-left: 0; padding-right: 0; }
+@media (min-width: 1024px) {
+  .resp-table tbody tr > th { width: 16rem; }
+}
+@media (max-width: 639px) {
+  .resp-table tbody tr { display: block; }
+  .resp-table tbody tr > th { width: 100%; padding-right: 0; word-break: keep-all; overflow-wrap: anywhere; }
+}
