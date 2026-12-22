@@ -39,6 +39,23 @@
       '<div class="tb-price">' + yen(it.price) + "</div></li>").join("") + "</ul>";
   }
 
+  // スマホ・タブレット：画面の下に合計金額とお支払い期間を固定表示する（PC 幅は右側の合計欄が追従するので出さない）。
+  // ページ内の合計欄（.tb-sum）まで来たら消し、上に戻るとまた出す。
+  const bar = document.createElement("div");
+  bar.className = "tb-bar";
+  bar.hidden = true;
+  bar.setAttribute("aria-hidden", "true");   // 同じ内容がページ内の合計欄にあるので、読み上げない
+  document.body.appendChild(bar);
+  function updateBar() {
+    const sum = out.querySelector(".tb-sum");
+    if (!sum) { bar.hidden = true; return; }
+    bar.hidden = false;
+    bar.hidden = sum.getBoundingClientRect().top <= window.innerHeight - bar.offsetHeight;
+  }
+  window.addEventListener("scroll", updateBar, { passive: true });
+  window.addEventListener("resize", updateBar);
+  window.addEventListener("load", updateBar);
+
   function init(json) {
     const itemById = new Map(json.items.map(i => [i.id, i]));
     const linked = new Map();
@@ -59,7 +76,7 @@
 
     function render(id) {
       const p = patterns.find(x => x.pattern_id === id);
-      if (!p) { out.innerHTML = EMPTY; sel.value = ""; return; }
+      if (!p) { out.innerHTML = EMPTY; sel.value = ""; updateBar(); return; }
       sel.value = p.pattern_id;
       const its = itemsOf(p);
       const tb = its.filter(i => i.kubun === "教科書"), sb = its.filter(i => i.kubun === "副教材");
@@ -79,6 +96,9 @@
         later = '<div class="tb-later"><h2 class="text-xl font-bold tracking-tight text-slate-900">後日販売（合計金額には含まれません）</h2>' + list(laterSales) + "</div>";
       }
       out.innerHTML = '<div class="tb-grid"><div class="tb-main">' + main + '</div><aside class="tb-aside" aria-label="合計金額">' + aside + '</aside>' + later + '</div>';
+      bar.innerHTML = '<div class="tb-bar-total"><span>合計金額</span><b>' + yen(p.total) + '</b></div>' +
+        '<div class="tb-bar-period"><span>お支払い期間</span><span>' + esc(period(PAGE.start, p.due).replace(/^\d{4}年/, "")) + '</span></div>';   // 年は省いて2行に収める（合計欄には年あり）
+      updateBar();
     }
 
     // お支払い・お届けについて（{period} は、お支払い開始日＋JSON の due から作る）

@@ -278,3 +278,16 @@ body.menu-open::before {
   .resp-table tbody tr { display: block; }
   .resp-table tbody tr > th { width: 100%; padding-right: 0; word-break: keep-all; overflow-wrap: anywhere; }
 }
+
+/* ============================================
+   学年別の教科書ページ：画面下の固定表示（合計金額・お支払い期間）
+   中身と表示の切り替えは textbook/r9/grade.js
+   ============================================ */
+.tb-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid #e2e8f0; box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08); padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
+.tb-bar[hidden] { display: none; }
+.tb-bar > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: 8px; max-width: 44rem; margin: 0 auto; }
+.tb-bar-total { @apply text-brand font-bold text-sm; }
+.tb-bar-total b { @apply text-2xl; font-variant-numeric: tabular-nums; }
+.tb-bar-period { @apply font-bold; font-size: min(0.8rem, 3.6vw); color: #B42318; font-variant-numeric: tabular-nums; }
+.tb-bar-period span { white-space: nowrap; }
+@media (min-width: 1024px) { .tb-bar { display: none; } }
