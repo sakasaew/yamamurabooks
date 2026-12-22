@@ -169,7 +169,7 @@ details > div {
 .top-photo img { width: 100%; position: relative; top: -15%; height: 130%; object-fit: cover; object-position: 50% 22%; filter: saturate(0.55); }
 
 .top-intro { @apply text-sm text-slate-500; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 24px; }
-.top-intro a { @apply rounded border border-brand px-3 py-1.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white; flex: none; margin-left: auto; }
+.top-intro a, .top-news-head a { @apply rounded border border-brand px-3 py-1.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white; flex: none; margin-left: auto; }
 .top-news-head { @apply border-b border-slate-200 pb-3 text-sm; display: flex; align-items: center; justify-content: space-between; }
 .top-news li { @apply border-b border-slate-100; }
 .top-news a { display: flex; flex-direction: column; padding: 12px 0; }
@@ -182,7 +182,7 @@ details > div {
 .top-button { @apply inline-flex items-center justify-center gap-2 rounded bg-brand px-6 py-4 text-center text-base font-bold leading-tight text-white hover:opacity-90; }
 .top-badge { @apply rounded bg-sage px-3 py-1 text-sm font-bold text-brand; display: table; margin-top: 8px; white-space: nowrap; letter-spacing: normal; }
 
-.top-club { display: grid; gap: 24px; align-items: center; }
+.top-club { display: grid; gap: 24px; align-items: start; }
 .top-flow { @apply rounded bg-soft p-6; }
 .top-flow li { @apply text-base font-semibold text-slate-900; position: relative; display: flex; align-items: flex-start; gap: 16px; }
 .top-flow li + li { margin-top: 24px; }
@@ -191,15 +191,16 @@ details > div {
 .top-flow span { padding-top: 0.25rem; }
 
 .top-pair { display: grid; gap: 1rem; }
-.top-pay { @apply border-2 border-sage ring-0; }
 .top-links { display: grid; gap: 0.75rem; align-content: stretch; }
-.top-links a { @apply flex items-center justify-between gap-3 rounded border-2 border-slate-200 bg-white px-5 py-4 text-2xl font-bold tracking-tight text-slate-900 hover:border-brand hover:text-brand; word-break: keep-all; overflow-wrap: anywhere; }
+.top-links a { @apply flex items-center justify-between gap-3 rounded-2xl border-2 border-transparent bg-white px-5 py-4 text-2xl font-bold tracking-tight text-slate-900 shadow-sm ring-1 ring-slate-100 hover:border-brand hover:text-brand; word-break: keep-all; overflow-wrap: anywhere; }
 .top-links svg { @apply h-5 w-5; flex: none; }
 
-.top-contact { @apply border-2 border-sage ring-0; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
-.top-contact > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.top-contact { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.top-contact > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.top-contact > div > a:first-child { display: block; height: 48px; }
+.top-contact.is-inner { @apply mt-10 bg-soft shadow-none ring-0; }
 .top-contact img { height: 48px; width: auto; }
-.top-contact .top-button { @apply px-4 py-1; min-height: 56px; }
+.top-contact .top-button { @apply px-4 py-0; height: 48px; }
 
 @media (min-width: 640px) {
   .top-photo { height: 440px; }
