@@ -10,7 +10,7 @@
   const sel = document.getElementById("course"), out = document.getElementById("result");
   const H2 = "mt-10 text-2xl font-bold tracking-tight text-slate-900";
   const LINK = '<a class="text-brand underline underline-offset-4 hover:opacity-80" href="/contact.html">';
-  const EMPTY = '<p class="mt-6 text-base text-slate-500" id="empty">学科・選択内容を選ぶと、教科書・副教材と金額が表示されます。</p>';
+  const EMPTY = '<p class="mt-6 text-base text-slate-600" id="empty">学科・選択内容を選ぶと、教科書・副教材と金額が表示されます。</p>';
   const ERROR = '<p class="mt-6 text-base text-slate-700" id="empty">金額データを読み込めませんでした。時間をおいて再度お試しいただくか、お問い合わせください。</p>';
 
   const WEEK = ["日", "月", "火", "水", "木", "金", "土"];
@@ -81,15 +81,15 @@
       let main = "", aside = "", later = "";
       main += '<h2 class="' + H2 + '">教科書（' + tb.length + '冊）</h2>' + list(tb);
       main += '<h2 class="' + H2 + '">副教材（' + sb.length + '点）</h2>' + list(sb);
-      main += '<p class="mt-4 text-sm text-slate-500">' + esc(PAGE.starNote) + "</p>";
+      main += '<p class="mt-4 text-sm text-slate-600">' + esc(PAGE.starNote) + "</p>";
       aside += '<div class="tb-sum"><dl>' +
            "<dt>教科書 小計</dt><dd id='sub-tb'>" + yen(p.textbook) + "</dd>" +
            "<dt>副教材 小計</dt><dd id='sub-sb'>" + yen(p.material) + "</dd>" +
            (p.fee ? "<dt>梱包・<wbr>決済手数料・<wbr>送料</dt><dd id='sub-ship'>" + yen(p.fee) + "</dd>" : "") + "</dl>" +
            '<div class="tb-total"><span class="font-bold">合計金額</span><b id="total" data-total="' + p.total + '">' + yen(p.total) + "</b></div>" +
            '<div class="tb-deadline"><span>お支払い期間（払込票）</span><b>' + deadlineHtml(period(PAGE.start, p.due)) + '</b></div>' +
-           '<p class="mt-3 text-sm text-slate-500">合計金額は払込票の金額と同じです。金額はすべて税込です（教科書は非課税）。</p>' +
-           '<p class="mt-2 text-sm text-slate-500">見本の金額は、令和9年度の予定価などによる概算です。</p></div>';
+           '<p class="mt-3 text-sm text-slate-600">合計金額は払込票の金額と同じです。金額はすべて税込です（教科書は非課税）。</p>' +
+           '<p class="mt-2 text-sm text-slate-600">見本の金額は、令和9年度の予定価などによる概算です。</p></div>';
       if (laterSales.length) {
         later = '<div class="tb-later"><h2 class="text-xl font-bold tracking-tight text-slate-900">後日販売（合計金額には含まれません）</h2>' + list(laterSales) + "</div>";
       }
@@ -105,7 +105,7 @@
       "<li>" + esc(t).replace("{period}", per).replace(/お問い合わせ(ページ)?/, m => LINK + m + "</a>") + "</li>").join("");
     // ページごとの注記（PAGE.notes がある学年だけ。お支払い・お届けについての下に出す）
     for (const t of (PAGE.notes || []).slice().reverse()) {
-      document.getElementById("pay").insertAdjacentHTML("afterend", '<p class="mt-3 text-sm leading-relaxed text-slate-500">' + esc(t) + "</p>");
+      document.getElementById("pay").insertAdjacentHTML("afterend", '<p class="mt-3 text-sm leading-relaxed text-slate-600">' + esc(t) + "</p>");
     }
 
     if (patterns.length === 1) {
