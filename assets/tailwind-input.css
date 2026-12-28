@@ -270,7 +270,8 @@ details > div {
 /* ============================================
    山村書店でできること（services.html）
    ============================================ */
-.campaign-list { display: grid; gap: 1rem; }
+.campaign-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.campaign img { width: 185px; height: auto; }
 .campaign { @apply rounded-2xl bg-soft p-5 text-base leading-relaxed text-slate-700; }
 .campaign h3 { @apply text-xl font-bold tracking-tight text-slate-900; }
 .campaign p { margin-top: 0.75rem; }
@@ -281,4 +282,4 @@ details > div {
 .photo-frame { @apply flex items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-soft; aspect-ratio: 3 / 2; }
 
 /* 未定の項目の目印（公開前にすべてなくす） */
-.todo { padding: 0.1em 0.3em; border-radius: 4px; background: #ffe45c; color: #8a1c00; font-weight: 700; }
+.todo { display: inline-block; line-height: 1.5; white-space: nowrap; padding: 0.1em 0.3em; border-radius: 4px; background: #ffe45c; color: #8a1c00; font-weight: 700; }
