@@ -278,8 +278,7 @@ details > div {
 @media (min-width: 640px) {
   .campaign { padding: 1.75rem; }
 }
-/* 写真の仮の枠 */
-.photo-frame { @apply flex items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-soft; aspect-ratio: 3 / 2; }
+.store-photo { @apply w-full rounded-2xl; }
 
 /* 未定の項目の目印（公開前にすべてなくす） */
 .todo { display: inline-block; line-height: 1.5; white-space: nowrap; padding: 0.1em 0.3em; border-radius: 4px; background: #ffe45c; color: #8a1c00; font-weight: 700; }
