@@ -280,6 +280,8 @@ details > div {
   .bookmarks.bookmarks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .store-photo { @apply w-full rounded-xl; }
+/* コワーキングの料金（本文の2倍） */
+.price { font-size: 2em; line-height: 1.4; white-space: nowrap; }
 /* マグネットしおりの画像（ねこ・みどりを横に並べる） */
 .bookmarks { display: grid; grid-template-columns: minmax(0, 18rem); gap: 1.25rem; max-width: 40rem; margin-top: 1.25rem; }
 .bookmarks img { width: 100%; height: auto; }
