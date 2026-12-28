@@ -16,7 +16,7 @@
 | news.html | /news | お知らせ |
 | access.html | /access | 利用案内（店舗・倉庫情報） |
 | company.html | /company | 会社概要 |
-| services.html | /services | 山村書店でできること（メニュー名は「できること」） |
+| community.html | /community | 山村書店のコミュニティスペース（メニュー名は「コミュニティスペース」） |
 | recruit.html | /recruit | 採用情報（募集停止中。メニューからのリンクなし） |
 | faq.html | /faq | よくあるご質問 |
 | contact.html | /contact | お問い合わせ |
@@ -26,7 +26,7 @@
 
 新しいページを追加するときは `_redirects` と `sitemap.xml` も更新してください。
 
-## キャンペーン・フェアの追加と終了（services.html）
+## キャンペーン・フェアの追加と終了（community.html）
 
 「ここから」〜「ここまで」のコメントで囲んだ `<article class="campaign">` が1件分です。
 

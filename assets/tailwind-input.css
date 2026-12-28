@@ -108,7 +108,7 @@ details > div {
 
 /* モバイルメニュー：コンテンツを押し下げず、ヘッダー下に重ねて表示し、背面を暗くぼかす
    開閉は display ではなく opacity / transform / visibility で、ふわっと動かす */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #mobileMenu {
     position: absolute;
     top: 100%;
@@ -148,7 +148,7 @@ details > div {
     visibility: visible;
   }
 }
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
   #mobileMenu,
   #mobileMenu.hidden,
   body::before {
@@ -268,7 +268,7 @@ details > div {
 }
 
 /* ============================================
-   山村書店でできること（services.html）
+   山村書店のコミュニティスペース（community.html）
    ============================================ */
 .campaign-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .campaign img { width: 185px; height: auto; }
