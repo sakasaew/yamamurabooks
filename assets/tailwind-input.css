@@ -271,7 +271,7 @@ details > div {
    山村書店のコミュニティスペース（community.html）
    ============================================ */
 .campaign-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-.campaign img { width: 185px; height: auto; }
+.campaign a img { width: 185px; height: auto; }
 .campaign { @apply rounded-2xl bg-soft p-5 text-base leading-relaxed text-slate-700; }
 .campaign h3 { @apply text-xl font-bold tracking-tight text-slate-900; }
 .campaign p { margin-top: 0.75rem; }

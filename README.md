@@ -107,6 +107,7 @@ npm run watch:css      # 監視ビルド
 | main-visual.png / main-visual-tall.jpg | ヒーロー背景画像（PC用 / 縦長用） |
 | lulu_silhouette.svg / reli_silhouette.svg | シルエット素材（現在どのページからも未使用） |
 | store-counter.jpg / store-shelves.jpg | 店内の写真（community.html で使用。差し替えるときは正方形・900px） |
+| stationery-fair.jpg | 文具の売り切りフェアの写真（community.html で使用。フェアの終了時に一緒に削除してよい） |
 | hero-reference.png | ヒーロー作成時の参考画像（サイトでは未使用） |
 
 ## その他のルートファイル
