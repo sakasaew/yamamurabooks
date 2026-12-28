@@ -290,7 +290,7 @@ details > div {
 .slider-nav button:disabled { opacity: 0.35; }
 /* コワーキングの料金（本文の1.5倍） */
 .price { font-size: 1.5em; line-height: 1.4; white-space: nowrap; }
-/* マグネットしおりの画像（みどり・ねこを1枚ずつ見せる） */
+/* マグネットしおりの画像（やま・ねこを1枚ずつ見せる） */
 .slider-bookmarks { max-width: 15rem; }
 .slider-bookmarks .slider-track { border-radius: 0; }
 .slider-bookmarks img { width: 100%; height: auto; }
