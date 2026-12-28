@@ -14,7 +14,7 @@
 |---|---|---|
 | index.html | / | トップページ |
 | news.html | /news | お知らせ |
-| access.html | /access | 利用案内（店舗・倉庫情報） |
+| access.html | /access | 店舗・倉庫のご案内 |
 | company.html | /company | 会社概要 |
 | community.html | /community | 書店で、ともに学ぶ・働く、そして集う（メニュー名は「学ぶ・働く・集う」） |
 | recruit.html | /recruit | 採用情報（募集停止中。メニューからのリンクなし） |
