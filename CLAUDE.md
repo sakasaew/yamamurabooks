@@ -26,6 +26,7 @@ https://www.yamamurabook.shop/
 | news.html | /news |
 | access.html | /access |
 | company.html | /company |
+| services.html | /services |
 | recruit.html | /recruit |
 | faq.html | /faq |
 | contact.html | /contact |

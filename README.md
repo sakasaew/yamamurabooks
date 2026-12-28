@@ -16,7 +16,8 @@
 | news.html | /news | お知らせ |
 | access.html | /access | 利用案内（店舗・倉庫情報） |
 | company.html | /company | 会社概要 |
-| recruit.html | /recruit | 採用情報 |
+| services.html | /services | 山村書店でできること（メニュー名は「できること」） |
+| recruit.html | /recruit | 採用情報（募集停止中。メニューからのリンクなし） |
 | faq.html | /faq | よくあるご質問 |
 | contact.html | /contact | お問い合わせ |
 | sakasaew.html | /sakasaew | 長女の部屋 |
@@ -24,6 +25,17 @@
 | tokushoho.html | /tokushoho | 特定商取引法に基づく表記 |
 
 新しいページを追加するときは `_redirects` と `sitemap.xml` も更新してください。
+
+## キャンペーン・フェアの追加と終了（services.html）
+
+「ここから」〜「ここまで」のコメントで囲んだ `<article class="campaign">` が1件分です。
+
+- 追加：1件分をコピーして、見出しと本文を書き換える
+- 終了：1件分を、コメントごと削除する
+
+## 採用情報の再開
+
+募集していたときの内容（本文・求人データ・リンク）は `docs/recruit-open.html` に控えがあります。手順も同じファイルの先頭に書いてあります。`docs/` は配信されません。
 
 ## 技術スタック
 

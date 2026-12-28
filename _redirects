@@ -2,6 +2,7 @@
 /news.html      /news           301
 /access.html    /access         301
 /company.html   /company        301
+/services.html  /services       301
 /recruit.html   /recruit        301
 /faq.html       /faq            301
 /contact.html   /contact        301
@@ -11,6 +12,7 @@
 /news/          /news           301
 /access/        /access         301
 /company/       /company        301
+/services/      /services       301
 /recruit/       /recruit        301
 /faq/           /faq            301
 /contact/       /contact        301
