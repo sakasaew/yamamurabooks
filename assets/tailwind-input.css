@@ -277,7 +277,6 @@ details > div {
 .campaign p { margin-top: 0.75rem; }
 @media (min-width: 640px) {
   .campaign { padding: 1.75rem; }
-  .bookmarks.bookmarks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .store-photo { @apply w-full rounded-xl; }
 /* 店舗写真のスライダー（1枚ずつ左右に動かす。写真は .slider-track に li を足すだけで増やせる） */
@@ -291,10 +290,11 @@ details > div {
 .slider-nav button:disabled { opacity: 0.35; }
 /* コワーキングの料金（本文の1.5倍） */
 .price { font-size: 1.5em; line-height: 1.4; white-space: nowrap; }
-/* マグネットしおりの画像（ねこ・みどりを横に並べる） */
-.bookmarks { display: grid; grid-template-columns: minmax(0, 18rem); gap: 1.25rem; max-width: 40rem; margin-top: 1.25rem; }
-.bookmarks img { width: 100%; height: auto; }
-.bookmarks figcaption { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; }
+/* マグネットしおりの画像（みどり・ねこを1枚ずつ見せる） */
+.slider-bookmarks { max-width: 15rem; }
+.slider-bookmarks .slider-track { border-radius: 0; }
+.slider-bookmarks img { width: 100%; height: auto; }
+.slider-bookmarks figcaption { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; }
 
 /* 未定の項目の目印（公開前にすべてなくす） */
 .todo { display: inline-block; line-height: 1.5; white-space: nowrap; padding: 0.1em 0.3em; border-radius: 4px; background: #ffe45c; color: #8a1c00; font-weight: 700; }

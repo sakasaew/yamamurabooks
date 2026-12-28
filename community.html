@@ -116,16 +116,27 @@
               <article id="line-card" class="campaign">
                 <h3>LINEのポイントカード</h3>
                 <p>お会計のときに、店頭の二次元コードをLINEで読み取ると、1日1回、1ポイントがたまります。5ポイントで、山村書店オリジナルのマグネットしおりを差し上げます。</p>
-                <p>絵柄は「ねこ」と「みどり」の2種類です。しおりのお渡しは、2027年1月下旬からの予定です。数に限りがあり、なくなり次第、配布を終了します。</p>
-                <div class="bookmarks">
-                  <figure>
-                    <img src="./assets/bookmark-cat.webp" alt="マグネットしおり「ねこ」の全体と、二つに折ったときの表と裏。寄り添って眠る2匹の猫の写真" width="1121" height="1378" loading="lazy" />
-                    <figcaption>ねこ（左から、全体・表・裏）</figcaption>
-                  </figure>
-                  <figure>
-                    <img src="./assets/bookmark-green.webp" alt="マグネットしおり「みどり」の全体と、二つに折ったときの表と裏。緑の地に、2匹の猫" width="1119" height="1378" loading="lazy" />
-                    <figcaption>みどり（左から、全体・表・裏）</figcaption>
-                  </figure>
+                <p>絵柄は「みどり」と「ねこ」の2種類です。しおりのお渡しは、2027年1月下旬からの予定です。数に限りがあり、なくなり次第、配布を終了します。</p>
+                <div class="slider slider-bookmarks">
+                  <ul class="slider-track" tabindex="0" role="group" aria-label="マグネットしおりの画像（左右に動かせます）">
+                    <li>
+                      <figure>
+                        <img src="./assets/bookmark-green.webp" alt="マグネットしおり「みどり」の全体と、二つに折ったときの表と裏。緑の地に、2匹の猫" width="1119" height="1378" loading="lazy" />
+                        <figcaption>みどり（左から、全体・表・裏）</figcaption>
+                      </figure>
+                    </li>
+                    <li>
+                      <figure>
+                        <img src="./assets/bookmark-cat.webp" alt="マグネットしおり「ねこ」の全体と、二つに折ったときの表と裏。寄り添って眠る2匹の猫の写真" width="1121" height="1378" loading="lazy" />
+                        <figcaption>ねこ（左から、全体・表・裏）</figcaption>
+                      </figure>
+                    </li>
+                  </ul>
+                  <div class="slider-nav" hidden>
+                    <button type="button" class="slider-prev" aria-label="前の絵柄">←</button>
+                    <span class="slider-count" aria-live="polite"></span>
+                    <button type="button" class="slider-next" aria-label="次の絵柄">→</button>
+                  </div>
                 </div>
                 <p class="text-sm">画像はイメージです。表と裏は、二つに折ったときの形です。</p>
                 <a class="mt-5 inline-block hover:opacity-90" href="https://lin.ee/iEk7qoo" target="_blank" rel="noreferrer"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="友だち追加" class="h-12 w-auto" width="185" height="48" /></a>
