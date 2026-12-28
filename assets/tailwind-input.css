@@ -279,9 +279,9 @@ details > div {
   .campaign { padding: 1.75rem; }
   .bookmarks.bookmarks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.store-photo { @apply w-full; }
+.store-photo { @apply w-full rounded-xl; }
 /* マグネットしおりの画像（ねこ・みどりを横に並べる） */
-.bookmarks { display: grid; grid-template-columns: minmax(0, 15rem); gap: 1.25rem; max-width: 32rem; margin-top: 1.25rem; }
+.bookmarks { display: grid; grid-template-columns: minmax(0, 18rem); gap: 1.25rem; max-width: 40rem; margin-top: 1.25rem; }
 .bookmarks img { width: 100%; height: auto; }
 .bookmarks figcaption { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; }
 
