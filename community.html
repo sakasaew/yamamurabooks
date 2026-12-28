@@ -155,11 +155,19 @@
           </section>
 
           <section id="photos" class="mt-14">
-            <h2 class="break-keep text-2xl font-bold tracking-tight text-slate-900">2026年12月時点の<wbr />店内写真</h2>
+            <h2 class="break-keep text-2xl font-bold tracking-tight text-slate-900">2026年12月時点の<wbr />店舗写真</h2>
             <p class="mt-4 text-base leading-relaxed text-slate-700">2027年1月より、元の場所にてひっそりと営業を再開いたします。<br />4月下旬以降にはイベントも企画し、本格的にリニューアルオープンする予定です。</p>
-            <div class="mt-5 grid gap-4 sm:grid-cols-2">
-              <img class="store-photo" src="./assets/store-counter.jpg" alt="緑の壁と木のカウンターがある店内" width="900" height="900" loading="lazy" />
-              <img class="store-photo" src="./assets/store-shelves.jpg" alt="店内の中央の棚と、壁の本棚" width="900" height="900" loading="lazy" />
+            <div class="slider">
+              <ul class="slider-track" tabindex="0" role="group" aria-label="店舗写真（左右に動かせます）">
+                <li><img class="store-photo" src="./assets/store-exterior.jpg" alt="深緑の外壁に薄緑のテント、木の格子戸がある店舗の外観" width="900" height="900" loading="lazy" /></li>
+                <li><img class="store-photo" src="./assets/store-counter.jpg" alt="緑の壁と木のカウンターがある店内" width="900" height="900" loading="lazy" /></li>
+                <li><img class="store-photo" src="./assets/store-shelves.jpg" alt="店内の中央の棚と、壁の本棚" width="900" height="900" loading="lazy" /></li>
+              </ul>
+              <div class="slider-nav" hidden>
+                <button type="button" class="slider-prev" aria-label="前の写真">←</button>
+                <span class="slider-count" aria-live="polite"></span>
+                <button type="button" class="slider-next" aria-label="次の写真">→</button>
+              </div>
             </div>
           </section>
         </div>

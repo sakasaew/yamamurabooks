@@ -50,6 +50,36 @@
     if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) setMenu(false);
   });
 
+  // 写真のスライダー（指でも、ボタンでも、1枚ずつ動かせる）
+  document.querySelectorAll(".slider").forEach((slider) => {
+    const track = slider.querySelector(".slider-track");
+    const nav = slider.querySelector(".slider-nav");
+    const prev = slider.querySelector(".slider-prev");
+    const next = slider.querySelector(".slider-next");
+    const count = slider.querySelector(".slider-count");
+    const slides = track.children;
+    if (slides.length < 2) return;
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+    const index = () => Math.round(track.scrollLeft / step());
+    const show = () => {
+      const i = index();
+      const text = `${i + 1} / ${slides.length}`;
+      if (count.textContent !== text) count.textContent = text;
+      prev.disabled = i <= 0;
+      next.disabled = i >= slides.length - 1;
+    };
+    const move = (d) => track.scrollTo({
+      left: (index() + d) * step(),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", show, { passive: true });
+    window.addEventListener("resize", show);
+    nav.hidden = false;
+    show();
+  });
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
