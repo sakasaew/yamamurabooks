@@ -16,7 +16,7 @@
 | news.html | /news | お知らせ |
 | access.html | /access | 利用案内（店舗・倉庫情報） |
 | company.html | /company | 会社概要 |
-| community.html | /community | 山村書店のコミュニティスペース（メニュー名はPCの上部が「コミュニティ」、スマホとフッターが「コミュニティスペース」） |
+| community.html | /community | コミュニティスペース（メニュー名はPCの上部が「コミュニティ」、スマホとフッターが「コミュニティスペース」） |
 | recruit.html | /recruit | 採用情報（募集停止中。メニューからのリンクなし） |
 | faq.html | /faq | よくあるご質問 |
 | contact.html | /contact | お問い合わせ |
