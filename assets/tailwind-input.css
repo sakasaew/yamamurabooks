@@ -184,7 +184,7 @@ details > div {
 .top-badge { @apply rounded bg-sage px-3 py-1 text-sm font-bold text-brand; display: table; margin-top: 8px; white-space: nowrap; letter-spacing: normal; }
 
 .top-club { display: grid; gap: 24px; align-items: start; }
-.top-flow { @apply bg-soft p-6; }
+.top-flow { @apply border-2 border-sage p-6; }
 .top-flow li { @apply text-base font-semibold text-slate-900; position: relative; display: flex; align-items: flex-start; gap: 16px; }
 .top-flow li + li { margin-top: 24px; }
 .top-flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.5rem; bottom: -24px; border-left: 2px solid #d1e4dd; }
@@ -272,7 +272,7 @@ details > div {
    ============================================ */
 .campaign-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .campaign a img { width: 185px; height: auto; }
-.campaign { @apply bg-soft p-5 text-base leading-relaxed text-slate-700; }
+.campaign { @apply border-2 border-sage p-5 text-base leading-relaxed text-slate-700; }
 .campaign h3 { @apply text-xl font-bold tracking-tight text-slate-900; }
 .campaign p { margin-top: 0.75rem; }
 @media (min-width: 640px) {
