@@ -341,9 +341,9 @@ header.header-hidden { transform: translateY(-100%); }
   header a img { transition: none; }
 }
 
-/* スマホ・タブレットのメニューボタン：濃い緑に白文字。押した後も同じ色のままにする */
+/* スマホ・タブレットのメニューボタン：トップの「会社情報」と同じ、濃い緑の枠と文字。押した後も同じ色のままにする */
 #mobileMenuBtn {
-  background: theme('colors.brand');
-  border-color: theme('colors.brand');
-  color: #fff;
+  background: #fff;
+  border: 1px solid theme('colors.brand');
+  color: theme('colors.brand');
 }
