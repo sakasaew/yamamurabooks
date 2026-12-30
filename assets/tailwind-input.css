@@ -169,8 +169,13 @@ details > div {
 .top-photo img { width: 100%; position: relative; top: -15%; height: 130%; object-fit: cover; object-position: 50% 22%; filter: saturate(0.55); }
 
 .top-intro { @apply text-sm text-slate-600; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 24px; }
-.top-news-head a { @apply font-medium text-brand hover:opacity-80; }
-.top-intro a { @apply rounded border border-brand px-3 py-1.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white; flex: none; margin-left: auto; }
+
+/* 「会社情報」と「一覧を見る」は、矢印付きの文字リンクでそろえる */
+.top-intro a,
+.top-news-head a { @apply py-2 text-sm font-semibold text-brand hover:opacity-80; flex: none; }
+.top-intro a { margin-left: auto; }
+.top-intro a::after,
+.top-news-head a::after { content: "→"; content: "→" / ""; margin-left: 0.35em; }
 .top-news-head { @apply border-b border-slate-200 pb-3 text-sm; display: flex; align-items: center; justify-content: space-between; }
 .top-news li { @apply border-b border-slate-100; }
 .top-news a { display: flex; flex-direction: column; padding: 12px 0; }
@@ -341,7 +346,7 @@ header.header-hidden { transform: translateY(-100%); }
   header a img { transition: none; }
 }
 
-/* スマホ・タブレットのメニューボタン：トップの「会社情報」と同じ、濃い緑の枠と文字。押した後も同じ色のままにする */
+/* スマホ・タブレットのメニューボタン：白地に、濃い緑の枠と文字。押した後も同じ色のままにする */
 #mobileMenuBtn {
   background: #fff;
   border: 1px solid theme('colors.brand');
