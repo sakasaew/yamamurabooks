@@ -340,3 +340,10 @@ header.header-hidden { transform: translateY(-100%); }
   header .h-20,
   header a img { transition: none; }
 }
+
+/* スマホ・タブレットのメニューボタン：濃い緑に白文字。押した後も同じ色のままにする */
+#mobileMenuBtn {
+  background: theme('colors.brand');
+  border-color: theme('colors.brand');
+  color: #fff;
+}
