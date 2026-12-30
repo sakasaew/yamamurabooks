@@ -305,3 +305,17 @@ details > div {
   main h1.text-3xl { font-size: 2.25rem; line-height: 1.3; }
   main h2.text-2xl, main article h2.text-xl, h2.top-heading, .top-news-head h2, main .top-links a { font-size: 1.75rem; line-height: 1.35; }
 }
+
+/* ヘッダー：PC はスクロールすると低くする（header-small）。狭い画面では隠す（header-hidden）。切り替えは site.js */
+header { transition: transform 0.25s ease; }
+header .h-20,
+header a img { transition: height 0.2s ease, width 0.2s ease; }
+header.header-small .h-20 { height: 64px; }
+header.header-small a img[width="32"] { height: 32px; width: 32px; }
+header.header-small a img[width="113"] { height: 24px; }
+header.header-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  header,
+  header .h-20,
+  header a img { transition: none; }
+}

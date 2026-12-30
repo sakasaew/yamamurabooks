@@ -29,6 +29,30 @@
     }
   }
 
+  // ヘッダー：PC は読み進めると低くする。スマホ・タブレットは、下へ送ると隠し、上へ戻すと出す
+  const header = document.querySelector("header");
+  if (header) {
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    let lastY = window.scrollY;
+    const onHeaderScroll = () => {
+      const y = Math.max(window.scrollY, 0);
+      // 境目で行ったり来たりしないように、縮む位置と戻る位置をずらす
+      if (narrow.matches || y < 20) header.classList.remove("header-small");
+      else if (y > 80) header.classList.add("header-small");
+
+      const diff = y - lastY;
+      if (Math.abs(diff) < 8 && y >= 200) return;
+      lastY = y;
+      const keep = !narrow.matches || y < 200 || diff < 0 ||
+        document.body.classList.contains("menu-open") || header.querySelector(":focus-visible");
+      header.classList.toggle("header-hidden", !keep);
+    };
+    window.addEventListener("scroll", onHeaderScroll, { passive: true });
+    narrow.addEventListener("change", onHeaderScroll);
+    header.addEventListener("focusin", () => header.classList.remove("header-hidden"));
+    onHeaderScroll();
+  }
+
   const btn = document.getElementById("mobileMenuBtn");
   const menu = document.getElementById("mobileMenu");
   const setMenu = (open) => {
