@@ -311,6 +311,26 @@ header { transition: transform 0.25s ease; }
 header .h-20,
 header a img { transition: height 0.2s ease, width 0.2s ease; }
 header.header-small .h-20 { height: 64px; }
+/* PC で低くなったときは、角の丸いカプセル型にして少し浮かせる（header-small は広い画面だけで付く） */
+header.header-small {
+  padding-top: 10px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+header.header-small > div {
+  pointer-events: auto;
+  max-width: min(calc(72rem - 32px), calc(100% - 32px));
+  padding-left: 24px;
+  padding-right: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 6px 18px rgba(30, 40, 32, 0.14);
+}
 header.header-small a img[width="32"] { height: 32px; width: 32px; }
 header.header-small a img[width="113"] { height: 24px; }
 header.header-hidden { transform: translateY(-100%); }
