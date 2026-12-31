@@ -108,7 +108,7 @@ details > div {
 
 /* モバイルメニュー：コンテンツを押し下げず、ヘッダー下に重ねて表示し、背面を暗くぼかす
    開閉は display ではなく opacity / transform / visibility で、ふわっと動かす */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   #mobileMenu {
     position: absolute;
     top: 100%;
@@ -148,7 +148,7 @@ details > div {
     visibility: visible;
   }
 }
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
   #mobileMenu,
   #mobileMenu.hidden,
   body::before {
@@ -169,8 +169,23 @@ details > div {
 .top-photo img { width: 100%; position: relative; top: -15%; height: 130%; object-fit: cover; object-position: 50% 22%; filter: saturate(0.55); }
 
 .top-intro { @apply text-sm text-slate-600; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 24px; }
-.top-news-head a { @apply font-medium text-brand hover:opacity-80; }
-.top-intro a { @apply rounded border border-brand px-3 py-1.5 text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white; flex: none; margin-left: auto; }
+
+/* 「会社情報」と「一覧を見る」は、矢印付きの文字リンクでそろえる */
+.top-intro a,
+.top-news-head a { @apply py-2 text-sm font-semibold text-brand hover:opacity-80; flex: none; }
+.top-intro a { margin-left: auto; }
+.top-intro a::after,
+.top-news-head a::after {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-left: 0.4em;
+  vertical-align: 0.1em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
 .top-news-head { @apply border-b border-slate-200 pb-3 text-sm; display: flex; align-items: center; justify-content: space-between; }
 .top-news li { @apply border-b border-slate-100; }
 .top-news a { display: flex; flex-direction: column; padding: 12px 0; }
@@ -184,7 +199,7 @@ details > div {
 .top-badge { @apply rounded bg-sage px-3 py-1 text-sm font-bold text-brand; display: table; margin-top: 8px; white-space: nowrap; letter-spacing: normal; }
 
 .top-club { display: grid; gap: 24px; align-items: start; }
-.top-flow { @apply rounded bg-soft p-6; }
+.top-flow { @apply border-2 border-sage p-6; }
 .top-flow li { @apply text-base font-semibold text-slate-900; position: relative; display: flex; align-items: flex-start; gap: 16px; }
 .top-flow li + li { margin-top: 24px; }
 .top-flow li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.25rem - 1px); top: 2.5rem; bottom: -24px; border-left: 2px solid #d1e4dd; }
@@ -224,7 +239,7 @@ details > div {
 @media (min-width: 1024px) {
   .top-grid { grid-template-columns: 400px minmax(0, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 32px; }
   .top-photo { height: 480px; }
-  .top-photo img { top: -8%; height: 116%; object-position: 50% 30%; }
+  .top-photo img { top: -15%; height: 130%; object-position: 50% 30%; }
   .top-club { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
   .top-pair { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .top-contact { flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; }
@@ -265,4 +280,105 @@ details > div {
 @media (max-width: 639px) {
   .resp-table tbody tr { display: block; }
   .resp-table tbody tr > th { width: 100%; padding-right: 0; word-break: keep-all; overflow-wrap: anywhere; }
+}
+
+/* ============================================
+   山村書店のコミュニティスペース（community.html）
+   ============================================ */
+.campaign-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.campaign a img { width: 185px; height: auto; }
+.campaign { @apply border-2 border-sage p-5 text-base leading-relaxed text-slate-700; }
+.campaign h3 { @apply text-xl font-bold tracking-tight text-slate-900; }
+.campaign p { margin-top: 0.75rem; }
+@media (min-width: 640px) {
+  .campaign { padding: 1.75rem; }
+}
+.store-photo { @apply w-full rounded-xl; }
+/* 店舗写真のスライダー（1枚ずつ左右に動かす。写真は .slider-track に li を足すだけで増やせる） */
+.slider { @apply mt-5; max-width: 26rem; }
+.slider-track { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; @apply rounded-xl; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.slider-nav { @apply mt-3 flex items-center justify-center gap-5 text-base text-slate-700; }
+.slider-nav[hidden] { display: none; }
+.slider-nav button { @apply rounded border-2 border-sage bg-white text-xl font-bold text-brand; width: 3rem; height: 3rem; }
+.slider-nav button:disabled { opacity: 0.35; }
+/* コワーキングの料金（本文の1.5倍） */
+.price { font-size: 1.5em; line-height: 1.4; white-space: nowrap; }
+/* マグネットしおりの画像（やま・ねこを1枚ずつ見せる） */
+.slider-bookmarks { max-width: 15rem; }
+.slider-bookmarks .slider-track { border-radius: 0; }
+.slider-bookmarks img { width: 100%; height: auto; }
+.slider-bookmarks figcaption { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; }
+
+/* 未定の項目の目印（公開前にすべてなくす） */
+.todo { display: inline-block; line-height: 1.5; white-space: nowrap; padding: 0.1em 0.3em; border-radius: 4px; background: #ffe45c; color: #8a1c00; font-weight: 700; }
+
+/* 見出しの大きさ（PC・タブレット）。全ページ共通
+   ページの題名 40.5px ／ 見出し 31.5px ／ コワーキングの料金 27px ／ 枠の中の小見出し 22.5px ／ 本文 18px */
+@media (min-width: 768px) {
+  main h1.text-3xl { font-size: 2.25rem; line-height: 1.3; }
+  main h2.text-2xl, main article h2.text-xl, h2.top-heading, .top-news-head h2, main .top-links a { font-size: 1.75rem; line-height: 1.35; }
+}
+
+/* ヘッダー：PC はスクロールすると低くする（header-small）。狭い画面では隠す（header-hidden）。切り替えは site.js */
+header { transition: transform 0.25s ease; }
+/* 通常の状態：透けない白にして、下の線と影は付けない。スクロール中（header-scrolled）だけ薄い影 */
+header:not(.header-small) {
+  background: #fff;
+  border-color: transparent;
+  box-shadow: none;
+}
+header.header-scrolled:not(.header-small) {
+  box-shadow: 0 2px 8px rgba(30, 40, 32, 0.06);
+}
+header .h-20,
+header a img { transition: height 0.2s ease, width 0.2s ease; }
+header.header-small .h-20 { height: 56px; }
+/* PC で低くなったときは、角の丸いカプセル型にして少し浮かせる（header-small は広い画面だけで付く） */
+header.header-small {
+  padding-top: 10px;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+header.header-small > div {
+  pointer-events: auto;
+  max-width: min(60rem, calc(100% - 64px));
+  padding-left: 24px;
+  padding-right: 24px;
+  border-radius: 30px; /* 高さの半分。大きすぎる値だと、動きの途中で急に丸くなる */
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(30, 40, 32, 0.07);
+}
+header.header-small a img[width="32"] { height: 30px; width: 30px; }
+header.header-small a img[width="113"] { height: 22px; }
+header.header-small nav { gap: 1.1rem; }
+header.header-hidden { transform: translateY(-100%); }
+/* PC：低くなる動きを、ゆっくり「ふわっ」とさせる */
+@media (min-width: 1024px) {
+  header,
+  header > div { transition: all 0.5s ease; }
+  header .h-20,
+  header a img,
+  header nav { transition: all 0.5s ease; }
+  /* 切り替わる途中で後ろが透けないように、内側の白は最初から付けておく */
+  header > div { background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header,
+  header > div,
+  header .h-20,
+  header nav,
+  header a img { transition: none; }
+}
+
+/* スマホ・タブレットのメニューボタン：白地に、濃い緑の枠と文字。押した後も同じ色のままにする */
+#mobileMenuBtn {
+  background: #fff;
+  border: 1px solid theme('colors.brand');
+  color: theme('colors.brand');
 }
