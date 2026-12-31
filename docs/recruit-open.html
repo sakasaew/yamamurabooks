@@ -1,0 +1,135 @@
+<!--
+  採用情報（recruit.html）の、募集していたときの内容の控え。このフォルダは配信されない。
+
+  募集を再開するときの手順
+  1. recruit.html の <p id="recruit-closed">…</p> を、下の【本文】に差し替える（募集の内容と日程は最新のものに直す）
+  2. recruit.html の description と og:description を、下の【説明文】に戻す
+  3. 下の【求人データ】を、recruit.html の </head> の直前に入れる（datePosted・validThrough・報酬を直す）
+  4. 全ページのメニュー（パソコン用・スマートフォン用・フッター）に「採用情報」のリンクを戻す
+       パソコン用・フッター: <a class="hover:text-brand" href="./recruit.html">採用情報</a>
+       スマートフォン用: <a class="rounded px-4 py-3 hover:bg-soft font-medium" href="./recruit.html">採用情報</a>
+  5. index.html の「店舗・倉庫へのアクセス」の次に、下の【トップページのリンク】を戻す
+  6. npm run build:css を実行し、お知らせで案内する
+-->
+
+<!-- 【説明文】
+株式会社山村書店では書店スタッフを募集しています。採用に関する詳細はこちらをご覧ください。
+-->
+
+<!-- 【トップページのリンク】 -->
+            <a href="./recruit.html"><span>アルバイト募集中</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></a>
+
+<!-- 【求人データ】 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "JobPosting",
+      "title": "倉庫業務アルバイト（春期限定）",
+      "description": "主に、教科書セット組み・搬入に伴う倉庫での作業。運搬、搬入業務補助。教科書販売サポート業務。年齢・経験不問。服装自由。",
+      "datePosted": "2026-04-01",
+      "validThrough": "2027-03-31",
+      "employmentType": "PART_TIME",
+      "hiringOrganization": {
+        "@type": "Organization",
+        "name": "株式会社山村書店",
+        "sameAs": "https://www.yamamurabook.shop/"
+      },
+      "jobLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "大字神戸484番地",
+          "addressLocality": "安八郡神戸町",
+          "addressRegion": "岐阜県",
+          "postalCode": "503-2305",
+          "addressCountry": "JP"
+        }
+      },
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "JPY",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 5000,
+          "maxValue": 10000,
+          "unitText": "DAY"
+        }
+      },
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": "JP"
+      }
+    }
+    </script>
+
+<!-- 【本文】 -->
+          <h2 class="mt-8 text-2xl font-bold tracking-tight text-slate-900">【春期限定】倉庫業務アルバイト</h2>
+
+          <div class="resp-table-wrap mt-4 overflow-hidden rounded-2xl ring-1 ring-slate-200">
+            <table class="resp-table w-full text-base">
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <th class="w-40 bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">募集内容</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    主に、教科書セット組み・搬入に伴う倉庫での作業。運搬、搬入業務補助。<br />
+                    教科書販売サポート業務。
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">応募資格</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    年齢・経験は問いません。<br />
+                    服装自由…温かく動きやすい服装がおすすめ（倉庫が寒い）です。
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">採用人数</th>
+                  <td class="px-5 py-5 text-slate-800">若干名</td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">勤務地</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    <a class="text-brand underline underline-offset-4 hover:opacity-80" href="https://maps.app.goo.gl/AZvfXCW513V7aMvy5" target="_blank" rel="noreferrer">岐阜県安八郡神戸町の倉庫</a>／学校によって変更あり<br />
+                    <span class="text-sm text-slate-600">※移動に伴う自動車等は原則不要</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">報酬</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    5,000円／4H ～ 10,000円／8H<br />
+                    <span class="text-sm text-slate-600">※倉庫までの交通費を含む</span><br />
+                    <span class="text-sm text-slate-600">※午前から稼働の場合は昼食付き（神戸町周辺の喫茶店など）</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">勤務時間</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    10:00〜17:00（休憩あり）<br />
+                    <span class="text-sm text-slate-600">※変動あり・相談可能</span><br />
+                    <span class="text-sm text-slate-600">※販売は3時間ほど／運搬・搬入作業は4〜8時間ほどになることが多いです。</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">日程</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    ・3月の土日祝<br />
+                    ・平日の3日間ほど（年度ごとに異なる）<br />
+                    <span class="text-sm text-slate-600">※この一部でも可</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">注意事項</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    ・教科書（本）なので、重いものを運ぶ仕事です。<br />
+                    ・一部喫煙者がいる環境ですので、敏感な方はご遠慮ください。
+                  </td>
+                </tr>
+                <tr>
+                  <th class="bg-[#D1E4DD] px-5 py-5 text-left font-bold text-slate-700">応募方法</th>
+                  <td class="px-5 py-5 text-slate-800">
+                    <a class="text-brand underline underline-offset-4 hover:opacity-80" href="./contact.html">お問い合わせページ</a>よりご応募ください。
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>

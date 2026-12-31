@@ -14,7 +14,8 @@
         ticking = false;
         // 画像が枠より高い分の余白の範囲内にずらし量を制限（はみ出して黒背景が見えるのを防ぐ）
         const maxShift = (heroImg.offsetHeight - frame.offsetHeight) / 2;
-        const shift = Math.max(-maxShift, Math.min(maxShift, -frame.getBoundingClientRect().top * speed));
+        // 一番上では写真の上端から見せ（看板が切れないように）、スクロールに合わせて下の方へ流す
+        const shift = Math.max(-maxShift, Math.min(maxShift, maxShift - window.scrollY * speed));
         heroImg.style.transform = `translateY(${shift}px)`;
       };
       const onScroll = () => {
@@ -27,6 +28,32 @@
       window.addEventListener("resize", onScroll);
       update();
     }
+  }
+
+  // ヘッダー：PC は読み進めると低くする。スマホ・タブレットは、下へ送ると隠し、上へ戻すと出す
+  const header = document.querySelector("header");
+  if (header) {
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    let lastY = window.scrollY;
+    const onHeaderScroll = () => {
+      const y = Math.max(window.scrollY, 0);
+      // 境目で行ったり来たりしないように、縮む位置と戻る位置をずらす
+      if (narrow.matches || y < 20) header.classList.remove("header-small");
+      else if (y > 80) header.classList.add("header-small");
+
+      header.classList.toggle("header-scrolled", y >= 20);
+
+      const diff = y - lastY;
+      if (Math.abs(diff) < 8 && y >= 200) return;
+      lastY = y;
+      const keep = !narrow.matches || y < 200 || diff < 0 ||
+        document.body.classList.contains("menu-open") || header.querySelector(":focus-visible");
+      header.classList.toggle("header-hidden", !keep);
+    };
+    window.addEventListener("scroll", onHeaderScroll, { passive: true });
+    narrow.addEventListener("change", onHeaderScroll);
+    header.addEventListener("focusin", () => header.classList.remove("header-hidden"));
+    onHeaderScroll();
   }
 
   const btn = document.getElementById("mobileMenuBtn");
@@ -52,6 +79,36 @@
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) setMenu(false);
+  });
+
+  // 写真のスライダー（指でも、ボタンでも、1枚ずつ動かせる）
+  document.querySelectorAll(".slider").forEach((slider) => {
+    const track = slider.querySelector(".slider-track");
+    const nav = slider.querySelector(".slider-nav");
+    const prev = slider.querySelector(".slider-prev");
+    const next = slider.querySelector(".slider-next");
+    const count = slider.querySelector(".slider-count");
+    const slides = track.children;
+    if (slides.length < 2) return;
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+    const index = () => Math.round(track.scrollLeft / step());
+    const show = () => {
+      const i = index();
+      const text = `${i + 1} / ${slides.length}`;
+      if (count.textContent !== text) count.textContent = text;
+      prev.disabled = i <= 0;
+      next.disabled = i >= slides.length - 1;
+    };
+    const move = (d) => track.scrollTo({
+      left: (index() + d) * step(),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    track.addEventListener("scroll", show, { passive: true });
+    window.addEventListener("resize", show);
+    nav.hidden = false;
+    show();
   });
 
   const year = document.getElementById("year");

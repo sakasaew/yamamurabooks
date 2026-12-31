@@ -1,6 +1,6 @@
 # 株式会社山村書店 公式サイト
 
-岐阜県安八郡神戸町にある書店・教科書取扱店のコーポレートサイトです。
+岐阜県安八郡神戸町にある教科書取次書店のコーポレートサイトです。
 
 **公開URL:** https://www.yamamurabook.shop/
 
@@ -14,9 +14,10 @@
 |---|---|---|
 | index.html | / | トップページ |
 | news.html | /news | お知らせ |
-| access.html | /access | 利用案内（店舗・倉庫情報） |
+| access.html | /access | 店舗・倉庫のご案内 |
 | company.html | /company | 会社概要 |
-| recruit.html | /recruit | 採用情報 |
+| community.html | /community | 書店で、ともに学ぶ・働く、そして集う（メニュー名は「学ぶ・働く・集う」） |
+| recruit.html | /recruit | 採用情報（募集停止中。メニューからのリンクなし） |
 | faq.html | /faq | よくあるご質問 |
 | contact.html | /contact | お問い合わせ |
 | sakasaew.html | /sakasaew | 長女の部屋 |
@@ -24,6 +25,21 @@
 | tokushoho.html | /tokushoho | 特定商取引法に基づく表記 |
 
 新しいページを追加するときは `_redirects` と `sitemap.xml` も更新してください。
+
+## キャンペーン・フェアの追加と終了（community.html）
+
+「ここから」〜「ここまで」のコメントで囲んだ `<article class="campaign">` が1件分です。
+
+- 追加：1件分をコピーして、見出しと本文を書き換える
+- 終了：1件分を、コメントごと削除する
+
+## 営業時間の更新
+
+営業時間は Google ビジネスプロフィールだけを直します。サイトには時刻を書かず、`community.html` の「ご利用時間」から Google マップの店舗情報へ案内しています。
+
+## 採用情報の再開
+
+募集していたときの内容（本文・求人データ・リンク）は `docs/recruit-open.html` に控えがあります。手順も同じファイルの先頭に書いてあります。`docs/` は配信されません。
 
 ## 技術スタック
 
@@ -90,6 +106,10 @@ npm run watch:css      # 監視ビルド
 | yamamura-square.png | ロゴマーク（正方形）・ファビコン用 |
 | main-visual.png / main-visual-tall.jpg | ヒーロー背景画像（PC用 / 縦長用） |
 | lulu_silhouette.svg / reli_silhouette.svg | シルエット素材（現在どのページからも未使用） |
+| store-counter.jpg / store-shelves.jpg | 店内の写真（news.html で使用。差し替えるときは正方形・900px） |
+| store-exterior.jpg / store-signboard.jpg | 店舗の外観と看板の写真（news.html で使用。正方形・900px） |
+| bookmark-yama.webp / bookmark-cat.webp | マグネットしおりの画像（community.html で使用） |
+| stationery-fair.jpg | 文具の売り切りフェアの写真（community.html で使用。フェアの終了時に一緒に削除してよい） |
 | hero-reference.png | ヒーロー作成時の参考画像（サイトでは未使用） |
 
 ## その他のルートファイル

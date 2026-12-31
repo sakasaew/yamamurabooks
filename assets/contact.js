@@ -48,6 +48,6 @@ form.addEventListener('submit', async (e) => {
     showError(ERROR_DEFAULT);
     resetTurnstile();
     submitBtn.disabled = false;
-    submitLabel.textContent = '送信する →';
+    submitLabel.textContent = '送信する ›';
   }
 });
