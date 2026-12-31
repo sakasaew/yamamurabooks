@@ -357,6 +357,8 @@ header.header-hidden { transform: translateY(-100%); }
   header .h-20,
   header a img,
   header nav { transition: all 0.5s ease; }
+  /* 切り替わる途中で後ろが透けないように、内側の白は最初から付けておく */
+  header > div { background: #fff; }
 }
 @media (prefers-reduced-motion: reduce) {
   header,
