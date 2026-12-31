@@ -323,10 +323,14 @@ details > div {
 
 /* ヘッダー：PC はスクロールすると低くする（header-small）。狭い画面では隠す（header-hidden）。切り替えは site.js */
 header { transition: transform 0.25s ease; }
-/* 一番上の通常の状態：透けない白にして、影はごく薄くする */
+/* 通常の状態：透けない白にして、下の線と影は付けない。スクロール中（header-scrolled）だけ薄い影 */
 header:not(.header-small) {
   background: #fff;
-  box-shadow: 0 1px 4px rgba(30, 40, 32, 0.04);
+  border-color: transparent;
+  box-shadow: none;
+}
+header.header-scrolled:not(.header-small) {
+  box-shadow: 0 2px 8px rgba(30, 40, 32, 0.06);
 }
 header .h-20,
 header a img { transition: height 0.2s ease, width 0.2s ease; }

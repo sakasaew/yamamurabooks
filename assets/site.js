@@ -40,6 +40,8 @@
       if (narrow.matches || y < 20) header.classList.remove("header-small");
       else if (y > 80) header.classList.add("header-small");
 
+      header.classList.toggle("header-scrolled", y >= 20);
+
       const diff = y - lastY;
       if (Math.abs(diff) < 8 && y >= 200) return;
       lastY = y;
