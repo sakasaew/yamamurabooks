@@ -393,8 +393,11 @@ header nav a:not(.border-b-2)::after {
   bottom: -2px;
   height: 2px;
   background: theme('colors.brand');
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  transform: scaleX(0); /* 中央から左右に広がる */
+  transition: transform 0.3s ease;
 }
 header nav a:not(.border-b-2):hover::after,
-header nav a:not(.border-b-2):focus-visible::after { opacity: 1; }
+header nav a:not(.border-b-2):focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  header nav a:not(.border-b-2)::after { transition: none; }
+}
