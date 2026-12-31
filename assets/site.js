@@ -14,7 +14,8 @@
         ticking = false;
         // 画像が枠より高い分の余白の範囲内にずらし量を制限（はみ出して黒背景が見えるのを防ぐ）
         const maxShift = (heroImg.offsetHeight - frame.offsetHeight) / 2;
-        const shift = Math.max(-maxShift, Math.min(maxShift, -frame.getBoundingClientRect().top * speed));
+        // 一番上では写真の上端から見せ（看板が切れないように）、スクロールに合わせて下の方へ流す
+        const shift = Math.max(-maxShift, Math.min(maxShift, maxShift - window.scrollY * speed));
         heroImg.style.transform = `translateY(${shift}px)`;
       };
       const onScroll = () => {

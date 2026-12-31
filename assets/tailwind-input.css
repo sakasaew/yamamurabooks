@@ -239,7 +239,7 @@ details > div {
 @media (min-width: 1024px) {
   .top-grid { grid-template-columns: 400px minmax(0, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 32px; }
   .top-photo { height: 480px; }
-  .top-photo img { top: -8%; height: 116%; object-position: 50% 30%; }
+  .top-photo img { top: -15%; height: 130%; object-position: 50% 30%; }
   .top-club { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; }
   .top-pair { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .top-contact { flex-direction: row; flex-wrap: wrap; justify-content: space-between; text-align: left; }
