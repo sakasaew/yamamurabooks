@@ -393,11 +393,12 @@ header nav a:not(.border-b-2)::after {
   bottom: -2px;
   height: 2px;
   background: theme('colors.brand');
-  transform: scaleX(0); /* 中央から左右に広がる */
-  transition: transform 0.3s ease;
+  opacity: 0; /* 下からふわっと浮かび上がる */
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 header nav a:not(.border-b-2):hover::after,
-header nav a:not(.border-b-2):focus-visible::after { transform: scaleX(1); }
+header nav a:not(.border-b-2):focus-visible::after { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
   header nav a:not(.border-b-2)::after { transition: none; }
 }
